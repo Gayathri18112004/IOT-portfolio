@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio • Your Name</title>
+  <meta name="description" content="Personal portfolio of Your Name — projects, skills, and contact details." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f19;
+      --bg-soft:#121828;
+      --text:#e6e9f2;
+      --muted:#9aa4bf;
+      --brand:#7c5cff;
+      --brand-2:#22c55e;
+      --card:#0f1424;
+      --border: rgba(255,255,255,0.1);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7f8fc; --bg-soft:#ffffff; --text:#0f172a; --muted:#475569; --card:#ffffff; --border:rgba(0,0,0,.08);
+        --shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin-inline:auto;padding:24px}
+    .nav{position:sticky;top:0;backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--border);background:color-mix(in oklab, var(--bg-soft) 80%, transparent);z-index:50}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.3px}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:6px 10px;border-radius:999px;box-shadow:var(--shadow)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+    .nav ul{display:flex;list-style:none;margin:0;padding:0;gap:14px}
+    .nav a{padding:8px 12px;border-radius:10px;border:1px solid transparent}
+    .nav a.active,.nav a:hover{border-color:var(--border);background:var(--card)}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding-top:32px}
+    .hero h1{font-size:clamp(28px, 5vw, 46px);line-height:1.1;margin:0 0 10px}
+    .hero p{font-size:clamp(16px, 2.2vw, 18px);color:var(--muted)}
+    .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-weight:600}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;border-color:transparent}
+    .btn.ghost{background:transparent}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+    .grid{display:grid;gap:20px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:920px){.hero{grid-template-columns:1fr}.grid-3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+    .kpis .kpi{padding:14px 16px;border:1px dashed var(--border);border-radius:12px}
+    .kpi .value{font-size:20px;font-weight:800}
+    .kpi .label{font-size:12px;color:var(--muted)}
+
+    .section{padding:28px 0}
+    .section h2{font-size:22px;margin:0 0 14px}
+    .muted{color:var(--muted)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{border:1px solid var(--border);border-radius:999px;padding:8px 12px;background:linear-gradient(180deg, color-mix(in oklab, var(--card) 86%, transparent), var(--card));}
+
+    .projects .project{display:flex;flex-direction:column;gap:10px}
+    .project img{width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+    .project h3{margin:0}
+    .project .tags{display:flex;flex-wrap:wrap;gap:8px}
+    .tag{font-size:12px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted)}
+
+    .timeline{position:relative;margin:0;padding:0 0 0 18px;list-style:none}
+    .timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--border)}
+    .timeline li{position:relative;margin:0 0 18px}
+    .timeline li::before{content:"";position:absolute;left:-1px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
+    .timeline .role{font-weight:700}
+    .timeline .meta{font-size:12px;color:var(--muted)}
+
+    .contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+    .contact form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg-soft);color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{padding:30px 0;color:var(--muted);border-top:1px solid var(--border);margin-top:28px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- ====== Top Nav ====== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#home" aria-label="Go to top">
+        <span class="badge"><span class="dot" aria-hidden="true"></span><span>Available for work</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <main id="home" class="container">
+    <section class="hero" aria-label="Intro">
+      <div>
+        <h1>Hi, I’m <span style="color:var(--brand)">Your Name</span> — a Developer building clean, fast, accessible web apps.</h1>
+        <p>Focused on front‑end craft, design systems, and delightful user experiences. I enjoy solving real problems with simple, scalable code.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="resume.pdf" download>Download Résumé</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+        <div class="kpis" aria-label="Highlights">
+          <div class="kpi"><div class="value">10+ </div><div class="label">Projects shipped</div></div>
+          <div class="kpi"><div class="value">3 yrs</div><div class="label">Experience</div></div>
+          <div class="kpi"><div class="value">5⭐</div><div class="label">Client feedback</div></div>
+        </div>
+      </div>
+      <div class="card" aria-label="Profile">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop" alt="Portrait placeholder" style="width:100%;height:320px;object-fit:cover;border-radius:12px;border:1px solid var(--border)">
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px">
+          <div>
+            <div style="font-weight:700">Your Name</div>
+            <div class="muted">Frontend Engineer • City, Country</div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <a class="btn" href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== About ====== -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <p>I'm a developer who cares about usability and performance. I write modern, accessible interfaces using semantic HTML, modern CSS, and JavaScript frameworks. I collaborate closely with designers and back‑end teams to ship end‑to‑end features.</p>
+          <p class="muted">Currently exploring design systems, web performance, and AI‑powered experiences.</p>
+        </div>
+        <div class="card">
+          <ul class="timeline">
+            <li>
+              <div class="role">Frontend Engineer · Company A</div>
+              <div class="meta">2023 — Present · Remote</div>
+              <div>Built a component library and improved Core Web Vitals by 30%.</div>
+            </li>
+            <li>
+              <div class="role">Web Developer · Company B</div>
+              <div class="meta">2021 — 2023 · City</div>
+              <div>Led the redesign of an analytics dashboard used by 5k+ users.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Skills ====== -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="card">
+        <div class="skills" aria-label="Skill tags">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3 / Sass</span>
+          <span class="chip">JavaScript (ES2023)</span>
+          <span class="chip">TypeScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">REST / GraphQL</span>
+          <span class="chip">Tailwind</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Accessibility (WCAG)</span>
+          <span class="chip">Performance</span>
+          <span class="chip">Testing (Jest)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Projects ====== -->
+    <section id="projects" class="section projects">
+      <h2>Projects</h2>
+      <div class="grid grid-3">
+        <article class="card project">
+          <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop" alt="Dashboard preview">
+          <div>
+            <h3>Smart Inventory Management</h3>
+            <p class="muted">An AI + IoT dashboard that tracks stock levels in real time and predicts replenishment.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">IoT</span></div>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <a class="btn" href="#" target="_blank">Live</a>
+              <a class="btn ghost" href="#" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1200&auto=format&fit=crop" alt="Mobile app preview">
+          <div>
+            <h3>Seizures Safety</h3>
+            <p class="muted">A safety assistant that detects anomalies and alerts caregivers with location sharing.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">ML</span></div>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <a class="btn" href="#" target="_blank">Case Study</a>
+              <a class="btn ghost" href="#" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="card project">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Website preview">
+          <div>
+            <h3>Personal Blog</h3>
+            <p class="muted">MDX‑powered blog with a minimal theme, fast search, and dark mode.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">MDX</span><span class="tag">SSR</span></div>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <a class="btn" href="#" target="_blank">Live</a>
+              <a class="btn ghost" href="#" target="_blank">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== Experience / Education ====== -->
+    <section id="experience" class="section">
+      <h2>Experience & Education</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <ul class="timeline">
+            <li>
+              <div class="role">B.Tech in Computer Science Engineering · MLWEC</div>
+              <div class="meta">2021 — 2025 · Ongole</div>
+              <div>Graduated with a focus on AI & IoT projects, including Smart Inventory Management.</div>
+            </li>
+            <li>
+              <div class="role">Sri Saraswati Junior College</div>
+              <div class="meta">2019 — 2021</div>
+            </li>
+            <li>
+              <div class="role">Sri Vidyanikethan High School</div>
+              <div class="meta">—</div>
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Highlights</h3>
+          <ul>
+            <li>Built and maintained multi‑page web apps used by hundreds of users.</li>
+            <li>Strong collaboration across design and backend to deliver features on time.</li>
+            <li>Passionate about learning new skills and contributing to society through technology.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Contact ====== -->
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p class="muted">Have a project or a role in mind? Send a message — I’ll reply within 24 hours.</p>
+        <form name="contact" onsubmit="handleSubmit(event)">
+          <label class="sr-only" for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required>
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email address" required>
+          <label class="sr-only" for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me a little about your project..." required></textarea>
+          <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+            <button class="btn primary" type="submit">Send Message</button>
+            <a class="btn ghost" href="mailto:you@example.com?subject=Project%20inquiry">Or email directly</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>© <span id="year"></span> Your Name. All rights reserved.</div>
+        <div style="display:flex;gap:12px">
+          <a href="#home">Top</a>
+          <a href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // highlight active nav link based on section in view
+    const links = Array.from(document.querySelectorAll('.nav a')); 
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const id = '#' + entry.target.id;
+        const link = links.find(a=>a.getAttribute('href')===id);
+        if(link){
+          if(entry.isIntersecting){ link.classList.add('active'); }
+          else{ link.classList.remove('active'); }
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+    sections.forEach(sec=>observer.observe(sec));
+
+    // simple contact form handler (no backend). Replace with your service if needed.
+    function handleSubmit(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get('name');
+      const email = data.get('email');
+      const message = data.get('message');
+      const mailto = `mailto:you@example.com?subject=Portfolio%20Contact%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+      window.location.href = mailto;
+    }
+  </script>
+</body>
+</html>
